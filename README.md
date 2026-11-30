@@ -3,7 +3,10 @@
 Application web de gestion développée avec **ASP.NET Core MVC 9** et **Entity Framework Core 9** selon
 l'approche **Code First**, réalisée dans le cadre du contrôle 4IIR 2026.
 
-Le nom du projet correspond au nom de la machine d'examen : **`DESKTOP-HGMOAAO`**.
+**Nommage** — l'énoncé impose que le *projet* porte le nom de la machine de l'étudiant :
+le dossier, le fichier `DESKTOP-HGMOAAO.csproj` et le namespace `DESKTOP_HGMOAAO` respectent donc
+cette contrainte. Le dépôt GitHub, lui, porte un nom descriptif :
+`gestion-departements-salaries-projets`.
 
 ---
 
@@ -47,8 +50,8 @@ Règles métier appliquées et vérifiées en base :
 ### Lancer l'application
 
 ```bash
-git clone https://github.com/reblox01/DESKTOP-HGMOAAO.git
-cd DESKTOP-HGMOAAO
+git clone https://github.com/reblox01/gestion-departements-salaries-projets.git
+cd gestion-departements-salaries-projets
 
 dotnet restore
 dotnet run
@@ -143,7 +146,7 @@ dotnet ef database drop --force  # remise à zéro (démonstration)
 ## 6. Structure du projet
 
 ```
-DESKTOP-HGMOAAO/
+DESKTOP-HGMOAAO/                     nom du projet (racine du dépôt)
 ├── Controllers/
 │   ├── HomeController.cs            tableau de bord + page d'erreur
 │   ├── DepartementsController.cs    CRUD Département
