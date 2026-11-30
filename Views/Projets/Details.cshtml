@@ -1,0 +1,32 @@
+@model DESKTOP_HGMOAAO.Models.Projet
+@{
+    ViewData["Title"] = "Détail projet";
+}
+
+<h1 class="h3 mb-3">@Model.Code — @Model.Nom</h1>
+
+<div class="card shadow-sm mb-3">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Code)</dt>
+            <dd class="col-sm-9">@Model.Code</dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Nom)</dt>
+            <dd class="col-sm-9">@Model.Nom</dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.DateDebut)</dt>
+            <dd class="col-sm-9">@Model.DateDebut.ToString("dd/MM/yyyy")</dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.DateFin)</dt>
+            <dd class="col-sm-9">@(Model.DateFin?.ToString("dd/MM/yyyy") ?? "—")</dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Budget)</dt>
+            <dd class="col-sm-9">@Model.Budget.ToString("N2") DT</dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Statut)</dt>
+            <dd class="col-sm-9">@Model.Statut</dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.ResponsableId)</dt>
+            <dd class="col-sm-9">@(Model.Responsable?.NomComplet ?? "—")</dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Description)</dt>
+            <dd class="col-sm-9">@Model.Description</dd>
+        </dl>
+    </div>
+</div>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Modifier</a>
+<a asp-action="Index" class="btn btn-outline-secondary">Retour à la recherche</a>

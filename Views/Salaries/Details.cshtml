@@ -1,0 +1,48 @@
+@model DESKTOP_HGMOAAO.Models.Salarie
+@{
+    ViewData["Title"] = "Détail salarié";
+}
+
+<h1 class="h3 mb-3">@Model.NomComplet</h1>
+
+<div class="card shadow-sm mb-3">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Matricule)</dt>
+            <dd class="col-sm-9">@Model.Matricule</dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Nom)</dt>
+            <dd class="col-sm-9">@Model.Nom</dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Prenom)</dt>
+            <dd class="col-sm-9">@Model.Prenom</dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Email)</dt>
+            <dd class="col-sm-9">@Model.Email</dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.DateEmbauche)</dt>
+            <dd class="col-sm-9">@Model.DateEmbauche.ToString("dd/MM/yyyy")</dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Salaire)</dt>
+            <dd class="col-sm-9">@Model.Salaire.ToString("N2") DT</dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Poste)</dt>
+            <dd class="col-sm-9">@Model.Poste</dd>
+            <dt class="col-sm-3">Département</dt>
+            <dd class="col-sm-9">@Model.Departement?.Nom</dd>
+            <dt class="col-sm-3">Projets</dt>
+            <dd class="col-sm-9">
+                @if (Model.Projets.Any())
+                {
+                    <ul class="mb-0">
+                        @foreach (var p in Model.Projets)
+                        {
+                            <li>@p.Code — @p.Nom</li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <span class="text-muted">Aucun</span>
+                }
+            </dd>
+        </dl>
+    </div>
+</div>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Modifier</a>
+<a asp-action="Index" class="btn btn-outline-secondary">Retour à la liste</a>

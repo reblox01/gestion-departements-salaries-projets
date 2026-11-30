@@ -1,0 +1,41 @@
+@model DESKTOP_HGMOAAO.Models.Departement
+@{
+    ViewData["Title"] = "Détail département";
+}
+
+<h1 class="h3 mb-3">Département @Model.Code</h1>
+
+<div class="card shadow-sm mb-3">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Code)</dt>
+            <dd class="col-sm-9">@Model.Code</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Nom)</dt>
+            <dd class="col-sm-9">@Model.Nom</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Ville)</dt>
+            <dd class="col-sm-9">@Model.Ville</dd>
+
+            <dt class="col-sm-3">Salariés</dt>
+            <dd class="col-sm-9">
+                @if (Model.Salaries.Any())
+                {
+                    <ul class="mb-0">
+                        @foreach (var s in Model.Salaries)
+                        {
+                            <li>@s.Matricule — @s.NomComplet</li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <span class="text-muted">Aucun</span>
+                }
+            </dd>
+        </dl>
+    </div>
+</div>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Modifier</a>
+<a asp-action="Index" class="btn btn-outline-secondary">Retour à la liste</a>

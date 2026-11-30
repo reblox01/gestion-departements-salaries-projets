@@ -1,0 +1,40 @@
+﻿@{
+    ViewData["Title"] = "Tableau de bord";
+}
+
+<div class="p-4 mb-4 bg-white rounded-3 shadow-sm">
+    <h1 class="h3">Contrôle 4IIR 2026</h1>
+    <p class="text-muted mb-0">
+        Gestion des départements, des salariés et des projets — ASP.NET Core MVC + Entity Framework Core (Code First).
+    </p>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h2 class="h5">Départements</h2>
+                <p class="display-6 mb-1">@ViewBag.NbDepartements</p>
+                <a class="btn btn-outline-primary btn-sm" asp-controller="Departements" asp-action="Index">Gérer</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h2 class="h5">Salariés</h2>
+                <p class="display-6 mb-1">@ViewBag.NbSalaries</p>
+                <a class="btn btn-outline-primary btn-sm" asp-controller="Salaries" asp-action="Index">Gérer</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h2 class="h5">Projets</h2>
+                <p class="display-6 mb-1">@ViewBag.NbProjets</p>
+                <a class="btn btn-outline-primary btn-sm" asp-controller="Projets" asp-action="Index">Rechercher</a>
+            </div>
+        </div>
+    </div>
+</div>

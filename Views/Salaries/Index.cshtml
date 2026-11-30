@@ -1,0 +1,46 @@
+@model IEnumerable<DESKTOP_HGMOAAO.Models.Salarie>
+@{
+    ViewData["Title"] = "Salariés";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Salariés</h1>
+    <a asp-action="Create" class="btn btn-primary">Nouveau salarié</a>
+</div>
+
+<div class="card shadow-sm">
+    <table class="table table-hover align-middle mb-0">
+        <thead class="table-dark">
+            <tr>
+                <th>Matricule</th>
+                <th>Nom complet</th>
+                <th>Département</th>
+                <th>Poste</th>
+                <th class="text-end">Salaire</th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td><span class="badge bg-secondary">@item.Matricule</span></td>
+                    <td>@item.NomComplet</td>
+                    <td>@item.Departement?.Nom</td>
+                    <td>@item.Poste</td>
+                    <td class="text-end">@item.Salaire.ToString("N2") DT</td>
+                    <td class="text-end">
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Détail</a>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Modifier</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Supprimer</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@if (!Model.Any())
+{
+    <p class="text-muted mt-3">Aucun salarié enregistré.</p>
+}

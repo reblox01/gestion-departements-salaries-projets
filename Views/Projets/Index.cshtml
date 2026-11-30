@@ -1,0 +1,137 @@
+@model DESKTOP_HGMOAAO.Models.ViewModels.ProjetSearchViewModel
+@{
+    ViewData["Title"] = "Projets";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Projets</h1>
+    <a asp-action="Create" class="btn btn-primary">Nouveau projet</a>
+</div>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-dark text-white">Recherche avancée</div>
+    <div class="card-body">
+        <form asp-action="Index" method="get">
+            <div class="row g-3">
+
+                <div class="col-md-3">
+                    <label asp-for="Code" class="form-label">Code</label>
+                    <input asp-for="Code" class="form-control" placeholder="PRJ-001" />
+                </div>
+
+                <div class="col-md-5">
+                    <label asp-for="Nom" class="form-label">Intitulé</label>
+                    <input asp-for="Nom" class="form-control" placeholder="portail" />
+                </div>
+
+                <div class="col-md-4">
+                    <label asp-for="Statut" class="form-label">Statut</label>
+                    <select asp-for="Statut" class="form-select" asp-items="Model.Statuts">
+                        <option value="">-- Tous les statuts --</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label asp-for="DateDebutDu" class="form-label">Début — du</label>
+                    <input asp-for="DateDebutDu" type="date" class="form-control" />
+                </div>
+
+                <div class="col-md-3">
+                    <label asp-for="DateDebutAu" class="form-label">Début — au</label>
+                    <input asp-for="DateDebutAu" type="date" class="form-control" />
+                </div>
+
+                <div class="col-md-3">
+                    <label asp-for="DateFinDu" class="form-label">Fin — du</label>
+                    <input asp-for="DateFinDu" type="date" class="form-control" />
+                </div>
+
+                <div class="col-md-3">
+                    <label asp-for="DateFinAu" class="form-label">Fin — au</label>
+                    <input asp-for="DateFinAu" type="date" class="form-control" />
+                </div>
+
+                <div class="col-md-3">
+                    <label asp-for="BudgetMin" class="form-label">Budget min (DT)</label>
+                    <input asp-for="BudgetMin" type="number" step="0.01" class="form-control" />
+                </div>
+
+                <div class="col-md-3">
+                    <label asp-for="BudgetMax" class="form-label">Budget max (DT)</label>
+                    <input asp-for="BudgetMax" type="number" step="0.01" class="form-control" />
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="ResponsableId" class="form-label">Responsable</label>
+                    <select asp-for="ResponsableId" class="form-select" asp-items="Model.Responsables">
+                        <option value="">-- Tous les responsables --</option>
+                    </select>
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="Description" class="form-label">Mot-clé dans la description</label>
+                    <input asp-for="Description" class="form-control" placeholder="sécurité, ERP..." />
+                </div>
+            </div>
+
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Rechercher</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Réinitialiser</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<p class="text-muted">@Model.Resultats.Count résultat(s).</p>
+
+<div class="card shadow-sm">
+    <table class="table table-hover align-middle mb-0">
+        <thead class="table-dark">
+            <tr>
+                <th>Code</th>
+                <th>Intitulé</th>
+                <th>Début</th>
+                <th>Fin</th>
+                <th class="text-end">Budget</th>
+                <th>Statut</th>
+                <th>Responsable</th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Resultats)
+            {
+                <tr>
+                    <td><span class="badge bg-secondary">@item.Code</span></td>
+                    <td>@item.Nom</td>
+                    <td>@item.DateDebut.ToString("dd/MM/yyyy")</td>
+                    <td>@(item.DateFin?.ToString("dd/MM/yyyy") ?? "—")</td>
+                    <td class="text-end">@item.Budget.ToString("N2") DT</td>
+                    <td>
+                        @{
+                            var couleur = item.Statut switch
+                            {
+                                "En cours" => "bg-primary",
+                                "Terminé" => "bg-success",
+                                "Suspendu" => "bg-warning text-dark",
+                                _ => "bg-danger"
+                            };
+                        }
+                        <span class="badge @couleur">@item.Statut</span>
+                    </td>
+                    <td>@(item.Responsable?.NomComplet ?? "—")</td>
+                    <td class="text-end">
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Détail</a>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Modifier</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Supprimer</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@if (!Model.Resultats.Any())
+{
+    <p class="text-muted mt-3">Aucun projet ne correspond aux critères de recherche.</p>
+}
