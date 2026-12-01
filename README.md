@@ -16,7 +16,7 @@ cette contrainte. Le dépôt GitHub, lui, porte un nom descriptif :
 |---|---|
 | **Départements** | Liste, détail (avec les salariés rattachés), ajout, modification, suppression |
 | **Salariés** | Liste, détail (avec les projets pilotés), ajout, modification, suppression |
-| **Projets** | Liste avec **recherche avancée sur les 11 attributs**, détail, ajout, modification, suppression |
+| **Projets** | Liste avec **recherche avancée sur les 9 attributs** (12 critères), détail, ajout, modification, suppression |
 
 Règles métier appliquées et vérifiées en base :
 
@@ -35,7 +35,7 @@ Règles métier appliquées et vérifiées en base :
 | 3 | Deux classes de modèle | `Models/Departement.cs`, `Models/Salarie.cs` (relation 1—N) |
 | 4 | Interface graphique : ajout / modification / suppression / détail | 5 actions + 5 vues par entité, formulaires factorisés dans un partial |
 | 5 | Troisième classe + mise à jour de la base **avec historique** | `Models/Projet.cs` ajoutée par la migration `AjoutClasseProjet` (2 migrations conservées) |
-| 6 | Contrôleur + vues de la 3ᵉ classe, recherche avancée sur **tous** les attributs | `ProjetsController.Index(ProjetSearchViewModel)` — 11 critères combinables |
+| 6 | Contrôleur + vues de la 3ᵉ classe, recherche avancée sur **tous** les attributs | `ProjetsController.Index(ProjetSearchViewModel)` — 12 critères couvrant les 9 attributs (dont `Id`) |
 | 7 | Gestion des exceptions `try/catch` | `try/catch` sur toutes les actions, `DbUpdateException`, `DbUpdateConcurrencyException`, `ILogger`, gestionnaire global |
 
 ---
@@ -85,6 +85,7 @@ Tous les attributs sont interrogeables, seuls les critères renseignés restreig
 
 | Critère | Type de filtre |
 |---|---|
+| `Id` | égalité |
 | `Code` | contient (`LIKE`) |
 | `Nom` | contient (`LIKE`) |
 | `DateDebutDu` / `DateDebutAu` | intervalle sur la date de début |
@@ -98,6 +99,9 @@ La requête est composée dynamiquement sur un `IQueryable` puis exécutée **un
 
 ```csharp
 IQueryable<Projet> query = _context.Projets.Include(p => p.Responsable).AsNoTracking();
+
+if (vm.Id.HasValue)
+    query = query.Where(p => p.Id == vm.Id.Value);
 
 if (!string.IsNullOrWhiteSpace(vm.Nom))
     query = query.Where(p => p.Nom.Contains(vm.Nom.Trim()));
@@ -123,6 +127,7 @@ Résultats mesurés sur le jeu de démonstration (6 projets) :
 | Date de début ≥ 01/02/2026 | 3 |
 | Responsable = salarié n°3 | 1 |
 | Description contient « ERP » | 1 |
+| Identifiant égal à celui d'un projet créé | 1 |
 
 ---
 
@@ -166,8 +171,9 @@ DESKTOP-HGMOAAO/                     nom du projet (racine du dépôt)
 │   ├── Home/Index.cshtml
 │   └── Shared/_Layout.cshtml
 ├── docs/
-│   ├── Documentation-Complete.docx   documentation technique complète
-│   └── Documentation-Complete.pdf
+│   ├── Documentation-Complete.docx   documentation technique complète (17 pages)
+│   ├── Documentation-Complete.pdf
+│   └── archive/                      version 1 conservée (20 pages)
 ├── wwwroot/                         Bootstrap 5, jQuery, validation, css/site.css
 ├── appsettings.json                 chaîne de connexion
 └── Program.cs                       configuration et démarrage
@@ -177,22 +183,41 @@ DESKTOP-HGMOAAO/                     nom du projet (racine du dépôt)
 
 ## 7. Documentation
 
-Le document **`docs/Documentation-Complete.pdf`** (20 pages) détaille :
+Le document **`docs/Documentation-Complete.pdf`** (17 pages) détaille :
 
-1. le cadrage et la correspondance avec les exigences ;
-2. l'architecture de la solution ;
-3. l'approche Code First et le versionnement du schéma ;
-4. les classes de modèle et les relations ;
-5. le `DbContext` et la configuration Fluent API ;
-6. les migrations et l'historique de la base ;
-7. le template Bootstrap ;
-8. les contrôleurs et les vues CRUD ;
-9. la recherche avancée (composition `IQueryable` et traduction SQL réelle) ;
-10. la stratégie de gestion des exceptions ;
-11. la recette fonctionnelle et les résultats mesurés ;
-12. un scénario de démonstration ;
-13. des questions de soutenance et leurs réponses ;
-14. les commandes utiles.
+1. la synthèse de l'audit et les indicateurs de l'état final ;
+2. le cadrage et la correspondance avec les sept exigences ;
+3. l'architecture de la solution ;
+4. l'approche Code First et le versionnement du schéma ;
+5. les classes de modèle et les relations ;
+6. le `DbContext` et la configuration Fluent API ;
+7. les migrations et l'historique de la base ;
+8. le démarrage et le pipeline ASP.NET Core ;
+9. les contrôleurs et les vues CRUD ;
+10. le template Bootstrap ;
+11. la recherche avancée (composition `IQueryable` et traduction SQL réelle) ;
+12. la stratégie de gestion des exceptions ;
+13. la sécurité ;
+14. la recette fonctionnelle (37/37) et les résultats mesurés ;
+15. les sept corrections appliquées lors de l'audit ;
+16. des annexes : schéma SQL, commandes, questions de soutenance, limites et pistes d'évolution.
+
+La version précédente (20 pages, antérieure à l'audit) est conservée dans
+`docs/archive/Documentation-Complete-v1.docx` et `.pdf` pour traçabilité.
+
+### Corrections issues de l'audit
+
+| # | Défaut | Correction |
+|---|---|---|
+| 1 | Une base injoignable faisait échouer le démarrage | Amorçage (`MigrateAsync` + seed) entouré d'un `try/catch` journalisé |
+| 2 | La recherche ignorait l'attribut `Id` | Critère `Id` ajouté au ViewModel, au contrôleur et à la vue |
+| 3 | `ex.Message` renvoyé à l'utilisateur | Message générique, détail conservé dans les journaux |
+| 4 | Message de suppression de salarié trompeur | Message corrigé, cohérent avec `SetNull` |
+| 5 | Page d'erreur en anglais | Réécrite en français avec retour à l'accueil |
+| 6 | Effet de la suppression d'un salarié non expliqué | Note explicite dans la vue `Delete` |
+| 7 | Ressources statiques en 404 lors d'un lancement direct depuis `bin` en Production | `builder.WebHost.UseStaticWebAssets();` ajouté dans `Program.cs` ; vérifié dans Chrome : Bootstrap, jQuery, `site.css` et favicon en 200 |
+
+La vérification navigateur a aussi couvert les pages `Projets`, `Départements`, `Salaries`, les formulaires de création, un détail et une confirmation de suppression : aucune requête en erreur, aucune nouvelle erreur console, et recherche opérationnelle par `Code` et par `Id`.
 
 ---
 

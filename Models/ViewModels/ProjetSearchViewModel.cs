@@ -5,6 +5,7 @@ namespace DESKTOP_HGMOAAO.Models.ViewModels
     public class ProjetSearchViewModel
     {
         // ---- Critères : tous les attributs de la classe Projet ----
+        public int? Id { get; set; }
         public string? Code { get; set; }
         public string? Nom { get; set; }
         public DateTime? DateDebutDu { get; set; }

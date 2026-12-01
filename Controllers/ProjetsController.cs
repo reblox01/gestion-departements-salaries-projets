@@ -65,6 +65,9 @@ namespace DESKTOP_HGMOAAO.Controllers
                     query = query.Where(p => p.ResponsableId == vm.ResponsableId.Value);
 
                 // Le filtrage est exécuté par SQL Server : un seul SELECT
+                if (vm.Id.HasValue)
+                    query = query.Where(p => p.Id == vm.Id.Value);
+
                 vm.Resultats = await query.OrderBy(p => p.Code).ToListAsync();
 
                 await ChargerListesAsync(vm);
@@ -73,7 +76,7 @@ namespace DESKTOP_HGMOAAO.Controllers
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Échec de la recherche avancée des projets.");
-                TempData["Erreur"] = "La recherche a échoué : " + ex.Message;
+                TempData["Erreur"] = "La recherche a échoué. Vérifiez les critères saisis.";
                 await ChargerListesAsync(vm);
                 return View(vm);
             }

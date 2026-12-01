@@ -219,7 +219,7 @@ namespace DESKTOP_HGMOAAO.Controllers
             catch (DbUpdateException ex)
             {
                 _logger.LogError(ex, "Suppression du salarié {Id} refusée par la base.", id);
-                TempData["Erreur"] = "Suppression impossible : ce salarié est responsable d'un projet.";
+                TempData["Erreur"] = "Suppression impossible : ce salarié est encore référencé.";
                 return RedirectToAction(nameof(Index));
             }
             catch (Exception ex)
